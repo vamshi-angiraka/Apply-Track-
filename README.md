@@ -449,6 +449,23 @@ npm start
 
 A production deployment should serve the frontend and API on the same HTTPS origin (or configure the reverse proxy and cookie/CORS settings appropriately).
 
+### Vercel deployment
+
+The repository root includes `vercel.json` for Vercel Services. The `client` service is built with Vite and is public on `/`, while the `server` service is public on `/api/*` and keeps its existing `/api` route paths:
+
+```bash
+vercel dev
+```
+
+Configure these environment variables on the Vercel project:
+
+- `MONGODB_URI`: MongoDB Atlas connection string.
+- `JWT_SECRET`: random secret of at least 32 characters.
+- `JWT_EXPIRES_IN`: optional JWT lifetime, defaulting to `1d`.
+- `CLIENT_ORIGIN`: optional comma-separated additional allowed frontend origins. The public frontend and API share the deployment origin, so an additional origin is only needed for cross-origin development or an explicitly separate frontend.
+
+Do not set `PORT` for Vercel. No service binding is currently required because the browser calls `/api/*` through the public Vercel rewrite and the server does not call another repository service.
+
 ---
 
 ## Application Workflow
